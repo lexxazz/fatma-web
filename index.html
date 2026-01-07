@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Fatma Web</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  background:linear-gradient(120deg,#020617,#000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial, sans-serif;
+  overflow:hidden;
+}
+
+/* ===== CONTAINER ===== */
+.box{
+  text-align:center;
+  padding:40px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 40px rgba(0,255,255,.2);
+  position:relative;
+  z-index:10;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+  width:260px;
+  padding:16px;
+  margin:12px 0;
+  font-size:18px;
+  border:none;
+  border-radius:50px;
+  color:white;
+  cursor:pointer;
+  background:linear-gradient(45deg,#22d3ee,#a855f7);
+  box-shadow:0 0 25px rgba(168,85,247,.7);
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 40px #22d3ee;
+}
+
+/* ===== ICON ===== */
+.icon{
+  font-size:22px;
+  margin-right:10px;
+}
+
+/* ===== BACKGROUND PARTICLE ===== */
+.ambient{
+  position:fixed;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:rgba(255,255,255,.25);
+  animation:float 12s linear infinite;
+  z-index:1;
+}
+@keyframes float{
+  from{transform:translateY(110vh)}
+  to{transform:translateY(-10vh)}
+}
+
+/* ===== MOUSE TRAIL ===== */
+.trail{
+  position:fixed;
+  width:10px;height:10px;
+  border-radius:50%;
+  pointer-events:none;
+  animation:fade .8s linear forwards;
+  z-index:5;
+}
+@keyframes fade{
+  to{transform:scale(0);opacity:0}
+}
+
+/* ===== CLICK PARTICLE ===== */
+.burst{
+  position:fixed;
+  width:8px;height:8px;
+  pointer-events:none;
+  animation:boom .9s ease-out forwards;
+  z-index:6;
+}
+@keyframes boom{
+  to{
+    transform:translate(var(--x),var(--y)) rotate(360deg) scale(0);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <button class="btn" onclick="location.href='index.html'">
+    <span class="icon">🏠</span> Beranda Fatma
+  </button><br>
+
+  <button class="btn" onclick="location.href='https://youtube.com'">
+    <span class="icon">▶️</span> YouTube
+  </button><br>
+
+  <button class="btn" onclick="location.href='https://instagram.com'">
+    <span class="icon">📸</span> Instagram
+  </button><br>
+
+  <button class="btn" onclick="location.href='https://facebook.com'">
+    <span class="icon">📘</span> Facebook
+  </button>
+</div>
+
+<script>
+// ===== BACKGROUND PARTICLES =====
+for(let i=0;i<35;i++){
+  const p=document.createElement("div");
+  p.className="ambient";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDuration=(8+Math.random()*12)+"s";
+  p.style.opacity=Math.random();
+  document.body.appendChild(p);
+}
+
+// ===== MOUSE TRAIL =====
+document.addEventListener("mousemove",e=>{
+  const t=document.createElement("div");
+  t.className="trail";
+  t.style.left=e.clientX+"px";
+  t.style.top=e.clientY+"px";
+  t.style.background=["#22d3ee","#a855f7","#38bdf8"]
+    [Math.floor(Math.random()*3)];
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),800);
+});
+
+// ===== CLICK BURST =====
+document.addEventListener("click",e=>{
+  for(let i=0;i<10;i++){
+    const b=document.createElement("div");
+    b.className="burst";
+    b.style.left=e.clientX+"px";
+    b.style.top=e.clientY+"px";
+    b.style.background=["#facc15","#22d3ee","#a855f7"]
+      [Math.floor(Math.random()*3)];
+    b.style.borderRadius=Math.random()>0.5?"50%":"0";
+    b.style.setProperty("--x",(Math.random()*160-80)+"px");
+    b.style.setProperty("--y",(Math.random()*160-80)+"px");
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),900);
+  }
+});
+</script>
+
+</body>
+</html>
